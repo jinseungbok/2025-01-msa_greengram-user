@@ -1,6 +1,6 @@
 constants:
   file:
-    upload-directory: D:/ParkDoheum/2025/2025-04-msa/upload/greengram_profile
+    upload-directory: D:/BOK/upload/greengram_profile
     profile-pic: /profile
   jwt:
     issuer: green@green.com

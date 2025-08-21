@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -116,5 +117,35 @@ public class UserService {
                                         .build()
                 )
         );
+    }
+    // [1]
+    public Map<Long, UserGetItem> getUserList2(List<Long> writerUserIdList) {
+        List<User> userList = userRepository.findAllById(writerUserIdList);
+
+        return userList.stream().collect(
+                Collectors.toMap(
+                        item -> item.getUserId(),
+                        item -> UserGetItem.builder()
+                                .writerUid(item.getUid())
+                                .writerNickName(item.getNickName())
+                                .writerPic(item.getPic())
+                                .build()
+                )
+        );
+    }
+
+    // [2]
+    public void exam(List<Long> writerUserIdList) {
+        List<User> userList = userRepository.findAllById(writerUserIdList);
+
+        Map<Long, UserGetItem> map = new HashMap<>();
+        for (User item : userList) {
+            UserGetItem userGetItem = UserGetItem.builder()
+                    .writerUid(item.getUid())
+                    .writerNickName(item.getNickName())
+                    .writerPic(item.getPic())
+                    .build();
+            map.put(item.getUserId(), userGetItem);
+        }
     }
 }

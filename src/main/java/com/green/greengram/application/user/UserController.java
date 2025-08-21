@@ -85,6 +85,7 @@ public class UserController {
     public ResultResponse<?> getUserList(@RequestParam(name = "writer_user_id") List<Long> writerUserIdList) {
         log.info("writerUserIdList: {}", writerUserIdList);
         Map<Long, UserGetItem> result = userService.getUserList(writerUserIdList);
+        // List<UserGetItem> , 반복문을 안 쓰기 위해 Map 사용
         return new ResultResponse<>(String.format("rows: %d", result.size()), result);
     }
 }
